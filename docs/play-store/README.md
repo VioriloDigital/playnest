@@ -146,13 +146,13 @@ PlayNest is made for parents and caregivers. All activities are done with adult 
 | Feature graphic (1024×500) | `feature-graphic-el.png` · `feature-graphic-en.png` |
 | Phone screenshots (1080×1920, 2–8) | `screenshots-el/1-home.png … 8-week.png` · `screenshots-en/…` |
 
-**Store settings:** Category **Parenting** · Tags: Parenting, Education, Kids & family · Email **info@viorilo.gr** · Website **https://playnest-family.kosbouris.workers.dev**
+**Store settings:** Category **Parenting** · Tags: Parenting, Education, Kids & family · Email **info@viorilo.gr** · Website **https://playnest-family.com**
 
 ## 5. App content (Policy and programs → App content)
 
 | Ενότητα | Απάντηση |
 |---|---|
-| **Privacy policy** | https://playnest.kosbouris.workers.dev/privacy.html |
+| **Privacy policy** | https://playnest.playnest-family.com/privacy.html |
 | **App access** | All functionality is available without special access |
 | **Ads** | No, my app does not contain ads |
 | **Content rating** | Ερωτηματολόγιο IARC, κατηγορία *Reference, News, or Educational*. Όλα «No» (βία, σεξ, γλώσσα, ουσίες, τζόγος). Users interact / share content: No. Shares location: No. Digital purchases: No. Αναμενόμενο: PEGI 3 / Everyone |

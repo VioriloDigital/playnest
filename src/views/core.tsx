@@ -660,7 +660,7 @@ export function ProfileEdit() {
   )
 }
 
-const SITE = "https://playnest.kosbouris.workers.dev"
+const SITE = "https://playnest.playnest-family.com"
 
 function About() {
   const { state, update } = useStore()
