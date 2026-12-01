@@ -1,5 +1,17 @@
 import type { AppState } from "./types"
 
+/**
+ * Plus is free for everyone while there is no Google Play Billing: every activity and tool is open.
+ * Set to false (and connect billing) to bring back the trial and the locks.
+ */
+export const PLUS_FREE = true
+
+/**
+ * PlayNest AI and photo recognition need the ANTHROPIC_API_KEY secret on the Worker.
+ * While false, the AI screens use the offline versions (Smart Pick, materials picker).
+ */
+export const AI_ENABLED = false
+
 /** Length of the free Plus trial, once per device. */
 export const TRIAL_DAYS = 7
 
@@ -11,6 +23,7 @@ export function trialEnd(s: AppState): Date | null {
 }
 
 export function hasPlus(s: AppState, now = new Date()): boolean {
+  if (PLUS_FREE) return true
   if (s.plus.paidUntil && new Date(s.plus.paidUntil) > now) return true
   const end = trialEnd(s)
   return !!end && end > now
@@ -18,6 +31,7 @@ export function hasPlus(s: AppState, now = new Date()): boolean {
 
 /** Whole days left in the trial (0 when none or over). */
 export function trialDaysLeft(s: AppState, now = new Date()): number {
+  if (PLUS_FREE) return 0
   const end = trialEnd(s)
   if (!end || end <= now || (s.plus.paidUntil && new Date(s.plus.paidUntil) > now)) return 0
   return Math.ceil((end.getTime() - now.getTime()) / 86400000)

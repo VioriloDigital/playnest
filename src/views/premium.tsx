@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { FREE, activities } from "../lib/activities"
 import { pick2 } from "../lib/i18n"
-import { canStartTrial, hasPlus, startTrial, TRIAL_DAYS, trialDaysLeft } from "../lib/plus"
+import { canStartTrial, hasPlus, PLUS_FREE, startTrial, TRIAL_DAYS, trialDaysLeft } from "../lib/plus"
 import { go } from "../lib/router"
 import { useStore } from "../lib/store"
 
@@ -30,6 +30,19 @@ export function PlusStatus() {
   const p = (a: string, b: string) => pick2(l, a, b)
   const plus = hasPlus(state)
   const days = trialDaysLeft(state)
+  if (PLUS_FREE) {
+    return (
+      <div className="plusStatus on">
+        <b>🎉 {p("Όλα δωρεάν", "Everything is free")}</b>
+        <div className="small">
+          {p(
+            `Όλες οι ${activities.length} δραστηριότητες και όλα τα εργαλεία είναι ανοιχτά για όλους, χωρίς συνδρομή.`,
+            `All ${activities.length} activities and every tool are open to everyone, with no subscription.`,
+          )}
+        </div>
+      </div>
+    )
+  }
   if (plus) {
     return (
       <div className="plusStatus on">
@@ -71,6 +84,7 @@ export function PlusStatus() {
 
 export function PlusCompare() {
   const { state } = useStore()
+  if (PLUS_FREE) return null
   const l = state.lang
   const p = (a: string, b: string) => pick2(l, a, b)
   const i = l === "el" ? 0 : 1

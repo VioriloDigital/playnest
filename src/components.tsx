@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { isLocked } from "./lib/activities"
+import { PLUS_FREE } from "./lib/plus"
 import { actText, label, TYPE_LABEL } from "./lib/i18n"
 import { back, go } from "./lib/router"
 import { useStore } from "./lib/store"
@@ -16,7 +17,7 @@ export function ActivityMini({ a }: { a: Activity }) {
       <div className="em">{a.emoji}</div>
       <div>
         <span className="pill">{label(state.lang, TYPE_LABEL[a.types[0]])}</span>
-        {a.premium && <span className="miniPlus">{isLocked(a) ? "🔒" : "👑"} PLUS</span>}
+        {a.premium && !PLUS_FREE && <span className="miniPlus">{isLocked(a) ? "🔒" : "👑"} PLUS</span>}
         <h3>{actText.title(a, state.lang)}</h3>
         <div className="small">
           👶 {a.ages.join(", ")} • ⏱️ {a.times[0]}'

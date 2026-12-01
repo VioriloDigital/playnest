@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import logo from "../logo.png"
 import { activities, FREE } from "../lib/activities"
+import { AI_ENABLED, PLUS_FREE } from "../lib/plus"
 import { pick2 } from "../lib/i18n"
 import { go } from "../lib/router"
 import { useStore } from "../lib/store"
@@ -25,12 +26,12 @@ const SLIDES: Slide[] = [
     el: {
       title: "Καλώς ήρθατε στο PlayNest",
       text: "Ιδέες παιχνιδιού για παιδιά 1–8 ετών, για κάθε στιγμή της μέρας. Δείτε σε ένα λεπτό τι μπορείτε να κάνετε.",
-      points: [`${FREE.length} δωρεάν δραστηριότητες και ${activities.length - FREE.length} ακόμη με το Plus`, "Αστεράκια και αυτοκόλλητα για τα παιδιά", "Χωρίς λογαριασμό: όλα μένουν στη συσκευή σας"],
+      points: [PLUS_FREE ? `${activities.length} δραστηριότητες, όλες δωρεάν` : `${FREE.length} δωρεάν δραστηριότητες και ${activities.length - FREE.length} ακόμη με το Plus`, "Αστεράκια και αυτοκόλλητα για τα παιδιά", "Χωρίς λογαριασμό: όλα μένουν στη συσκευή σας"],
     },
     en: {
       title: "Welcome to PlayNest",
       text: "Play ideas for children aged 1–8, for every moment of the day. Here's what you can do, in one minute.",
-      points: [`${FREE.length} free activities and ${activities.length - FREE.length} more with Plus`, "Stars and stickers for the children", "No account: everything stays on your device"],
+      points: [PLUS_FREE ? `${activities.length} activities, all free` : `${FREE.length} free activities and ${activities.length - FREE.length} more with Plus`, "Stars and stickers for the children", "No account: everything stays on your device"],
     },
   },
   {
@@ -141,14 +142,22 @@ const SLIDES: Slide[] = [
     to: "plus",
     el: {
       title: "PlayNest Plus",
-      text: `Όλες οι ${activities.length} δραστηριότητες, μαζί με τις εποχιακές, και έξυπνα εργαλεία. Δοκιμάστε το δωρεάν για 7 μέρες.`,
-      points: [`${activities.length - FREE.length} επιπλέον δραστηριότητες, εποχιακά θέματα, STEM και packs`, "PlayNest AI: νέα δραστηριότητα από όσα έχετε στο σπίτι", "Snap & Play: φωτογραφία → ιδέες παιχνιδιού", "Έως 3 παιδιά και κοινές δραστηριότητες για αδέλφια"],
+      text: PLUS_FREE
+        ? `Όλες οι ${activities.length} δραστηριότητες, μαζί με τις εποχιακές, και έξυπνα εργαλεία. Όλα δωρεάν.`
+        : `Όλες οι ${activities.length} δραστηριότητες, μαζί με τις εποχιακές, και έξυπνα εργαλεία. Δοκιμάστε το δωρεάν για 7 μέρες.`,
+      points: AI_ENABLED
+        ? [`${activities.length - FREE.length} επιπλέον δραστηριότητες, εποχιακά θέματα, STEM και packs`, "PlayNest AI: νέα δραστηριότητα από όσα έχετε στο σπίτι", "Snap & Play: φωτογραφία → ιδέες παιχνιδιού", "Έως 3 παιδιά και κοινές δραστηριότητες για αδέλφια"]
+        : ["Εποχιακά θέματα, STEM και packs", "Smart Pick: η καλύτερη ιδέα για τη στιγμή σας", "Παίξε με ό,τι έχεις: υλικά του σπιτιού → ιδέες", "Έως 3 παιδιά και κοινές δραστηριότητες για αδέλφια"],
       cta: "Plus",
     },
     en: {
       title: "PlayNest Plus",
-      text: `All ${activities.length} activities, seasonal ones included, and smart tools. Try it free for 7 days.`,
-      points: [`${activities.length - FREE.length} more activities, seasonal themes, STEM and packs`, "PlayNest AI: a new activity from what you have at home", "Snap & Play: photo → play ideas", "Up to 3 children and shared activities for siblings"],
+      text: PLUS_FREE
+        ? `All ${activities.length} activities, seasonal ones included, and smart tools. All free.`
+        : `All ${activities.length} activities, seasonal ones included, and smart tools. Try it free for 7 days.`,
+      points: AI_ENABLED
+        ? [`${activities.length - FREE.length} more activities, seasonal themes, STEM and packs`, "PlayNest AI: a new activity from what you have at home", "Snap & Play: photo → play ideas", "Up to 3 children and shared activities for siblings"]
+        : ["Seasonal themes, STEM and packs", "Smart Pick: the best idea for your moment", "Play with what you have: things at home → ideas", "Up to 3 children and shared activities for siblings"],
       cta: "Plus",
     },
   },

@@ -1,5 +1,6 @@
 import { ActivityMini, SectionTitle } from "../components"
 import { activities, isLocked } from "../lib/activities"
+import { PLUS_FREE } from "../lib/plus"
 import { actText, pick2 } from "../lib/i18n"
 import { back, go } from "../lib/router"
 import { currentThemes, nextTheme, THEMES, type Theme } from "../lib/seasons"
@@ -76,8 +77,8 @@ export function SeasonView({ themeKey }: { themeKey?: string }) {
           <p className="small">
             {pick2(
               l,
-              `${list.length} δραστηριότητες για αυτή την εποχή. Η πρώτη είναι δωρεάν, και όλες ανοίγουν με το Plus.`,
-              `${list.length} activities for this time of year. The first is free; Plus opens them all.`,
+              PLUS_FREE ? `${list.length} δραστηριότητες για αυτή την εποχή.` : `${list.length} δραστηριότητες για αυτή την εποχή. Η πρώτη είναι δωρεάν, και όλες ανοίγουν με το Plus.`,
+              PLUS_FREE ? `${list.length} activities for this time of year.` : `${list.length} activities for this time of year. The first is free; Plus opens them all.`,
             )}
           </p>
         </div>

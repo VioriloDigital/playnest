@@ -21,6 +21,7 @@ import { openTour } from "./intro"
 import { ToolsCard } from "./tools"
 import { SeasonCard } from "./season"
 import { PlusLock } from "./premium"
+import { PLUS_FREE } from "../lib/plus"
 import { canOfferInstall, InstallBanner, installApp } from "./install"
 import { reportActivity } from "../lib/ai"
 import { remindersSupported, syncReminders } from "../lib/reminder"
@@ -216,7 +217,7 @@ function ActivityDetail({ id }: { id: number }) {
         <div className="heroEmoji">{a.emoji}</div>
         <div>
           <span className="pill">{label(l, TYPE_LABEL[a.types[0]])}</span>
-          {a.premium && <span className="plusBadge" style={{ marginLeft: 6 }}>👑 PLUS</span>}
+          {a.premium && !PLUS_FREE && <span className="plusBadge" style={{ marginLeft: 6 }}>👑 PLUS</span>}
           <h1>{actText.title(a, l)}</h1>
           <p>{actText.desc(a, l)}</p>
           <div className="meta">
@@ -774,7 +775,9 @@ export function Explore({ initialCat }: { initialCat: string }) {
         <div>
           <b style={{ fontSize: 24, color: "#3da9b6" }}>PlayNest Explore</b>
           <div className="small">
-            {list.length} / {activities.length} · {FREE.length} {pick2(l, "δωρεάν", "free")} · {activities.length - FREE.length} 👑 Plus
+            {PLUS_FREE
+              ? `${list.length} / ${activities.length} ${pick2(l, "δραστηριότητες", "activities")}`
+              : `${list.length} / ${activities.length} · ${FREE.length} ${pick2(l, "δωρεάν", "free")} · ${activities.length - FREE.length} 👑 Plus`}
           </div>
         </div>
         <button className="exclose" aria-label="close" onClick={() => back()}>
@@ -801,15 +804,19 @@ export function Explore({ initialCat }: { initialCat: string }) {
             ⏱ {x === "all" ? pick2(l, "Κάθε διάρκεια", "Any length") : `${x}'`}
           </button>
         ))}
-        <button className={onlyFree ? "on" : ""} onClick={() => setOnlyFree((v) => !v)}>
-          🆓 {pick2(l, `Δωρεάν (${FREE.length})`, `Free (${FREE.length})`)}
-        </button>
+        {!PLUS_FREE && (
+          <button className={onlyFree ? "on" : ""} onClick={() => setOnlyFree((v) => !v)}>
+            🆓 {pick2(l, `Δωρεάν (${FREE.length})`, `Free (${FREE.length})`)}
+          </button>
+        )}
       </div>
       {list.length === 0 && <div className="card2">{t(l, "noResults")}</div>}
       <div className="exgrid">
         {list.map((a) => (
           <button key={a.id} className="excard" onClick={() => openActivity(a.id)}>
-            <span className={`exbadge ${a.premium ? "plus" : ""}`}>{a.premium ? (isLocked(a) ? "🔒 PLUS" : "👑 PLUS") : pick2(l, "ΔΩΡΕΑΝ", "FREE")}</span>
+            {!PLUS_FREE && (
+              <span className={`exbadge ${a.premium ? "plus" : ""}`}>{a.premium ? (isLocked(a) ? "🔒 PLUS" : "👑 PLUS") : pick2(l, "ΔΩΡΕΑΝ", "FREE")}</span>
+            )}
             <div className="exart">{a.emoji}</div>
             <h3>{actText.title(a, l)}</h3>
             <div className="exmeta">

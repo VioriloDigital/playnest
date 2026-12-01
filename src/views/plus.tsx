@@ -13,7 +13,7 @@ import {
 import { actText, pick2 } from "../lib/i18n"
 import { go } from "../lib/router"
 import { aiActivity, AIError, aiErrorText, aiSnap, photoToJpeg } from "../lib/ai"
-import { hasPlus } from "../lib/plus"
+import { AI_ENABLED, hasPlus, PLUS_FREE } from "../lib/plus"
 import { newId, useStore } from "../lib/store"
 import { PlusCompare, PlusGate, PlusStatus } from "./premium"
 import { AGES, MAX_PROFILES, type ActType, type Activity, type Age, type AppState, type Place, AVATARS } from "../lib/types"
@@ -24,8 +24,12 @@ export function PlusHome() {
   const l = state.lang
   const p = (gr: string, en: string) => pick2(l, gr, en)
   const features: [string, string, string, string][] = [
-    ["plus/snap", "📸", "Snap & Play", p("Φωτογράφισε ό,τι έχεις και βρες παιχνίδι.", "Photograph what you have and find a game.")],
-    ["plus/ai", "🤖", "PlayNest AI", p("Ιδέες με βάση ηλικία, χρόνο, χώρο και υλικά.", "Ideas based on age, time, place and materials.")],
+    AI_ENABLED
+      ? ["plus/snap", "📸", "Snap & Play", p("Φωτογράφισε ό,τι έχεις και βρες παιχνίδι.", "Photograph what you have and find a game.")]
+      : ["plus/snap", "🧺", p("Παίξε με ό,τι έχεις", "Play with what you have"), p("Διάλεξε υλικά και βρες παιχνίδι.", "Pick materials and find a game.")],
+    AI_ENABLED
+      ? ["plus/ai", "🤖", "PlayNest AI", p("Ιδέες με βάση ηλικία, χρόνο, χώρο και υλικά.", "Ideas based on age, time, place and materials.")]
+      : ["plus/ai", "🎯", "Smart Pick", p("Η καλύτερη ιδέα για ηλικία, χρόνο και χώρο.", "The best idea for age, time and place.")],
     ["plus/profiles", "👶", p("Προφίλ & αδέλφια", "Profiles & siblings"), p("Έως 3 παιδιά και κοινές δραστηριότητες.", "Up to 3 children and sibling activities.")],
     ["plus/packs", "🧰", "Premium Packs", p("Ταξίδι, βροχή, STEM, χωρίς οθόνη και άλλα.", "Travel, rainy day, STEM, screen-free and more.")],
     ["plus/challenge", "🏆", "7-Day Challenge", p("Μία μικρή αποστολή κάθε μέρα.", "One small mission every day.")],
@@ -35,19 +39,24 @@ export function PlusHome() {
   return (
     <>
       <div className="plusHeroV2">
-        <span className="plusBadge">PLUS</span>
+        <span className="plusBadge">{PLUS_FREE ? p("ΔΩΡΕΑΝ", "FREE") : "PLUS"}</span>
         <h1>👑 PlayNest Plus</h1>
         <p>
-          {p(
-            `Όλες οι ${activities.length} δραστηριότητες, PlayNest AI, Snap & Play, έως 3 παιδιά και κάθε μήνα κάτι καινούργιο.`,
-            `All ${activities.length} activities, PlayNest AI, Snap & Play, up to 3 children and something new every month.`,
-          )}
+          {AI_ENABLED
+            ? p(
+                `Όλες οι ${activities.length} δραστηριότητες, PlayNest AI, Snap & Play, έως 3 παιδιά και κάθε μήνα κάτι καινούργιο.`,
+                `All ${activities.length} activities, PlayNest AI, Snap & Play, up to 3 children and something new every month.`,
+              )
+            : p(
+                `Όλες οι ${activities.length} δραστηριότητες, packs, 7-Day Challenge, printables και έως 3 παιδιά.`,
+                `All ${activities.length} activities, packs, the 7-Day Challenge, printables and up to 3 children.`,
+              )}
         </p>
         <PlusStatus />
       </div>
-      <SectionTitle>{p("Δωρεάν ή Plus;", "Free or Plus?")}</SectionTitle>
+      {!PLUS_FREE && <SectionTitle>{p("Δωρεάν ή Plus;", "Free or Plus?")}</SectionTitle>}
       <PlusCompare />
-      <SectionTitle>{p("Τα εργαλεία του Plus", "Plus tools")}</SectionTitle>
+      <SectionTitle>{PLUS_FREE ? p("Εργαλεία", "Tools") : p("Τα εργαλεία του Plus", "Plus tools")}</SectionTitle>
       <div className="plusGridV2">
         {features.map(([to, icon, title, sub]) => (
           <button key={to} className="plusFeature" onClick={() => go(to)}>
@@ -58,7 +67,7 @@ export function PlusHome() {
           </button>
         ))}
       </div>
-      <SectionTitle>✨ {p("Δραστηριότητες Plus για εσάς", "Plus activities for you")}</SectionTitle>
+      <SectionTitle>✨ {PLUS_FREE ? p("Δραστηριότητες για εσάς", "Activities for you") : p("Δραστηριότητες Plus για εσάς", "Plus activities for you")}</SectionTitle>
       <div className="recGrid">
         {personalized(profile).map((a) => (
           <RecCard key={a.id} a={a} />
@@ -74,7 +83,7 @@ function ResultCard({ a, onAgain, note }: { a: Activity; onAgain?: () => void; n
   return (
     <div className="resultCard">
       <div className="bigEmoji">{a.emoji}</div>
-      {a.ai ? <span className="aiBadge">✨ PlayNest AI</span> : <span className="plusBadge">{a.premium ? "PLUS" : "SMART PICK"}</span>}
+      {a.ai ? <span className="aiBadge">✨ PlayNest AI</span> : <span className="plusBadge">{a.premium && !PLUS_FREE ? "PLUS" : "SMART PICK"}</span>}
       <h2>{actText.title(a, l)}</h2>
       <p>{actText.desc(a, l)}</p>
       {note && <p className="small">{note}</p>}
@@ -121,6 +130,10 @@ export function PlusAI() {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const generate = async () => {
+    if (!AI_ENABLED) {
+      setResult(smartPick({ age, time, place, type, exclude: result ? [result.id] : [] }))
+      return
+    }
     setBusy(true)
     setErr(null)
     try {
@@ -139,7 +152,11 @@ export function PlusAI() {
   }
   return (
     <>
-      <PlusHead icon="🤖" title="PlayNest AI" sub={p("Νέες δραστηριότητες, φτιαγμένες για εσάς", "New activities, made for you")} />
+      {AI_ENABLED ? (
+        <PlusHead icon="🤖" title="PlayNest AI" sub={p("Νέες δραστηριότητες, φτιαγμένες για εσάς", "New activities, made for you")} />
+      ) : (
+        <PlusHead icon="🎯" title="Smart Pick" sub={p("Η καλύτερη ιδέα για τη στιγμή σας", "The best idea for your moment")} />
+      )}
       <div className="plusPanel">
         <div className="plusForm">
           <label>
@@ -179,7 +196,7 @@ export function PlusAI() {
               <option value="calm">😌 {p("Ήρεμη", "Calm")}</option>
             </select>
           </label>
-          <label>
+          {AI_ENABLED && <label>
             {p("Τι έχεις διαθέσιμο; (προαιρετικά)", "What do you have? (optional)")}
             <textarea
               value={mats}
@@ -187,9 +204,9 @@ export function PlusAI() {
               onChange={(e) => setMats(e.target.value)}
               placeholder={p("π.χ. ένα χαρτόκουτο, μαρκαδόροι και μανταλάκια", "e.g. a cardboard box, markers and clothes pegs")}
             />
-          </label>
+          </label>}
           <button className="primary" onClick={generate} disabled={busy}>
-            ✨ {p("Δημιούργησέ το", "Create it")}
+            ✨ {AI_ENABLED ? p("Δημιούργησέ το", "Create it") : p("Βρες μου ιδέα", "Find me an idea")}
           </button>
         </div>
         {busy && <Loading text={p("Το PlayNest AI σκέφτεται μια ιδέα…", "PlayNest AI is thinking of an idea…")} />}
@@ -248,8 +265,12 @@ export function PlusSnap() {
   }
   return (
     <>
-      <PlusHead icon="📸" title="Snap & Play" sub={p("Φωτογραφία → ιδέες παιχνιδιού", "Photo → play ideas")} />
-      <div className="plusPanel">
+      {AI_ENABLED ? (
+        <PlusHead icon="📸" title="Snap & Play" sub={p("Φωτογραφία → ιδέες παιχνιδιού", "Photo → play ideas")} />
+      ) : (
+        <PlusHead icon="🧺" title={p("Παίξε με ό,τι έχεις", "Play with what you have")} sub={p("Υλικά του σπιτιού → ιδέες παιχνιδιού", "Things at home → play ideas")} />
+      )}
+      {AI_ENABLED && <div className="plusPanel">
         <p>
           {p(
             "Βγάλε ή διάλεξε φωτογραφία με τα αντικείμενα που έχεις διαθέσιμα. Το PlayNest AI θα τα αναγνωρίσει και θα σου προτείνει παιχνίδια.",
@@ -294,9 +315,9 @@ export function PlusSnap() {
         {results.map((a) => (
           <ResultCard key={a.id} a={a} />
         ))}
-      </div>
+      </div>}
       <div className="plusPanel">
-        <h3>{p("…ή διάλεξε τα υλικά μόνος σου", "…or pick the materials yourself")}</h3>
+        <h3>{AI_ENABLED ? p("…ή διάλεξε τα υλικά μόνος σου", "…or pick the materials yourself") : p("Διάλεξε τι έχεις στο σπίτι", "Pick what you have at home")}</h3>
         <div className="plusChips">
           {SNAP_ITEMS.map((s) => (
             <button
@@ -311,6 +332,12 @@ export function PlusSnap() {
         <button className="primary" style={{ marginTop: 14 }} onClick={() => setResults(snapSuggest(state.snapTags))}>
           🔎 {p("Βρες από τη βιβλιοθήκη", "Find in the library")}
         </button>
+        {!AI_ENABLED &&
+          results.map((a) => (
+            <div key={a.id} style={{ marginTop: 12 }}>
+              <ResultCard a={a} />
+            </div>
+          ))}
       </div>
     </>
   )
