@@ -68,7 +68,7 @@ First release of PlayNest: 250 activities for children aged 1–8, seasonal them
 Δημιουργικές, μαθησιακές, κινητικές και ήρεμες, για το σπίτι, έξω, το αυτοκίνητο ή το εστιατόριο. Κάθε μία έχει υλικά του σπιτιού, απλά βήματα και τις δεξιότητες που καλλιεργεί.
 
 ✨ Μια ιδέα, τώρα
-Πατήστε «Βρες μου κάτι τώρα», διαλέξτε πόσο χρόνο έχετε και πού είστε, και έχετε ιδέα σε ένα δευτερόλεπτο.
+Πατήστε «Βρες μου κάτι τώρα» και έχετε ιδέα για την ηλικία του παιδιού σε ένα δευτερόλεπτο. Ή διαλέξτε γρήγορη λύση: βρέχει, χωρίς υλικά, 10 λεπτά, έχει ενέργεια, πριν τον ύπνο, στο αυτοκίνητο ή στο εστιατόριο.
 
 🎄 Θέματα εποχής
 Χριστούγεννα, Πρωτοχρονιά, Απόκριες, Πάσχα, καλοκαίρι, σχολείο, φθινόπωρο και Halloween. Αλλάζουν μόνα τους με το ημερολόγιο.
@@ -110,7 +110,7 @@ What shall we do today? PlayNest gives parents ready-made, simple, screen-free p
 Creative, learning, active and calm, for home, outdoors, the car or a restaurant. Each one uses things you already have at home, with simple steps and the skills it builds.
 
 ✨ An idea, right now
-Tap "Find something now", choose how much time you have and where you are, and get an idea in a second.
+Tap "Find something now" and get an idea for your child's age in a second. Or pick a quick fix: rainy day, no materials, 10 minutes, lots of energy, before bed, in the car or at a restaurant.
 
 🎄 Seasonal themes
 Christmas, New Year, Carnival, Easter, summer, back to school, autumn and Halloween. They change on their own with the calendar.
