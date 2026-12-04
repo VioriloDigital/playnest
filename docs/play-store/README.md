@@ -146,7 +146,7 @@ PlayNest is made for parents and caregivers. All activities are done with adult 
 | Feature graphic (1024×500) | `feature-graphic-el.png` · `feature-graphic-en.png` |
 | Phone screenshots (1080×1920, 2–8) | `screenshots-el/1-home.png … 8-week.png` · `screenshots-en/…` |
 
-**Store settings:** Category **Parenting** · Tags: Parenting, Education, Kids & family · Email **viorilodigital@gmail.com** · Website **https://playnest-family.com**
+**Store settings:** Category **Parenting** · Tags: Parenting, Education, Kids & family · Email **info@playnest-family.com** · Website **https://playnest-family.com**
 
 ## 5. App content (Policy and programs → App content)
 
