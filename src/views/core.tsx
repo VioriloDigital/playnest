@@ -686,7 +686,7 @@ function About() {
         <a href={`${SITE}/terms.html`} target="_blank" rel="noopener">
           📄 {pick2(l, "Όροι χρήσης", "Terms of use")}
         </a>
-        <a href="mailto:info@viorilo.gr">✉️ info@viorilo.gr</a>
+        <a href="mailto:viorilodigital@gmail.com">✉️ viorilodigital@gmail.com</a>
         <p className="small">
           PlayNest 2.0 · Viorilo Digital ·{" "}
           {pick2(l, "Τα δεδομένα σου μένουν μόνο σε αυτή τη συσκευή.", "Your data stays on this device only.")}
