@@ -4,6 +4,9 @@ name: Build PlayNest for Google Play
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   bundle:
     runs-on: ubuntu-24.04
@@ -59,6 +62,7 @@ jobs:
         run: |
           export PLAYNEST_VERSION_CODE=$(( ($(date +%s) - 1767225600) / 60 ))
           echo "versionCode $PLAYNEST_VERSION_CODE" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "PLAYNEST_VERSION_CODE=$PLAYNEST_VERSION_CODE" >> "$GITHUB_ENV"
           ./gradlew --no-daemon bundleRelease
 
       - name: Check the bundle signature
@@ -73,3 +77,16 @@ jobs:
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish bundle as a GitHub release (direct download link, no sign-in)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME="PlayNest-2.0.0-$PLAYNEST_VERSION_CODE.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$NAME"
+          TAG="playnest-android-$PLAYNEST_VERSION_CODE"
+          gh release create "$TAG" "$NAME" --target "$GITHUB_SHA" \
+            --title "PlayNest Android 2.0.0 ($PLAYNEST_VERSION_CODE)" \
+            --notes "Signed bundle for Google Play Console. Upload it in Play Console; do not install it directly."
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$NAME"
+          echo "Direct download: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
